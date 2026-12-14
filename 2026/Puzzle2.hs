@@ -1,7 +1,7 @@
 module Puzzle2 where
 
     generateStr :: String
-    generateStr = concat (repeat "roygbv")
+    generateStr = (concat . repeat) "roygbv"
 
     calculateDistance :: String -> Int
     calculateDistance s = calculateHelper s generateStr 0
