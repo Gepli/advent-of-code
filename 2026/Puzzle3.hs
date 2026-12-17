@@ -1,35 +1,29 @@
 module Puzzle3 where
 
     {-
-        1 main function
-        1 function to find all # in a row, storing them in a list
-        1 function to make these into all 3-tuples (a, b, distance [a-b]), from a list
-        1 function to check n-th row k-th char == '#' (if both a and b return True, then it's a square)
+        maybe add line counter, with a function, that does it for a list, mapping it instead of make pairs (upgraded version of make pairs that makes truple and adds both nums and line number)
+        then when calculating, compare if a1 == a2, b1 == b2 and line2 = line1 - |a-b|
     -}
 
 
     mapSquareCalc :: [String] -> Int
     mapSquareCalc [] = error "Empty map provided."
-    mapSquareCalc xs = mapSquareHelper xs 0
+    mapSquareCalc xs = calculateSquares (map makePairs (map (\line -> findCharInString line '#') xs))
+
+    findCharInString :: String -> Char -> [Int]
+    findCharInString s c = findCharInStringHelper s c [] 1
         where
-            mapSquareHelper :: [String] -> Int -> Int
-            mapSquareHelper [] acc = acc
-            mapSquareHelper (x:xs) acc = mapSquareHelper xs (acc + getLineSquares x)
-    
-    mapLineSquares :: String -> [(Int, Int)]
-    mapLineSquares x = calculateSquares (getLineSquaresHelper x [] 1)
-        where
-            getLineSquaresHelper :: String -> [Int] -> Int -> [Int]
-            getLineSquaresHelper "" acc _ = acc
-            getLineSquaresHelper (c:cs) acc counter
-                | c == '#' = getLineSquaresHelper cs (counter : acc) (counter + 1)
-                | otherwise = getLineSquaresHelper cs acc (counter + 1)
+            findCharInStringHelper :: String -> Char -> [Int] -> Int -> [Int]
+            findCharInStringHelper "" _ acc _ = acc
+            findCharInStringHelper (c1:s) c2 acc counter
+                | c1 == c2 = findCharInStringHelper s c2 (counter : acc) (counter + 1)
+                | otherwise = findCharInStringHelper s c2 acc (counter + 1)
     
     makePairs :: [Int] -> [(Int, Int)]
     makePairs xs = [(i, j) | i <- xs, j <- xs, i /= j, i < j]
 
-    calculateSquares :: [(Int, Int)] -> Int
+    calculateSquares :: [[(Int, Int)]] -> Int
     calculateSquares xs = calculateSquaresHelper xs 0
         where
-            calculateSquaresHelper [] acc = acc
-            calculateSquaresHelper (x:xs) acc = 
+            calculateSquaresHelper xs acc = acc
+            calculateSquaresHelper xs acc = 0 -- placeholder
