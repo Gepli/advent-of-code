@@ -1,7 +1,7 @@
 module Puzzle3 where
 
     {-
-        maybe add line counter, with a function, that does it for a list, mapping it instead of make pairs (upgraded version of make pairs that makes truple and adds both nums and line number)
+        maybe add line counter, with a function, that does it for a list, mapping it instead of make pairs (upgraded version of make pairs that makes truple and adds both nums and line number) - could maybe get full list, and map make pairs and adding the line count
         then when calculating, compare if a1 == a2, b1 == b2 and line2 = line1 - |a-b|
     -}
 
