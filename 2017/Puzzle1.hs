@@ -1,4 +1,5 @@
 module Puzzle1 where
+    
     captchaCalc :: [Int] -> Int
     captchaCalc [] = error "No numbers provided!"
     captchaCalc (x:xs) = captchaCalcHelper (x:xs) x 0
