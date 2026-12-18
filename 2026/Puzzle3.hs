@@ -17,25 +17,30 @@ module Puzzle3 where
     makePairs :: [Int] -> [(Int, Int)]
     makePairs xs = [(i, j) | i <- xs, j <- xs, i /= j, i < j]
 
-    addLineCount ::  [[(Int, Int)]] -> [[(Int, Int, Int)]]
+    addLineCount ::  [[(Int, Int)]] -> [([(Int, Int)], Int)]
     addLineCount xs = addLineCountHelper xs 0 []
         where
-            addLineCountHelper :: [[(Int, Int)]] -> Int -> [[(Int, Int, Int)]] -> [[(Int, Int, Int)]]
+            addLineCountHelper :: [[(Int, Int)]] -> Int -> [([(Int, Int)], Int)] -> [([(Int, Int)], Int)]
             addLineCountHelper [] _ acc = reverse acc
-            addLineCountHelper (l:ls) i acc = addLineCountHelper ls (i+1) (map (\(x,y) -> (x,y,i)) l : acc)
+            addLineCountHelper (l:ls) i acc = addLineCountHelper ls (i+1) ((l, i) : acc)
 
-    calculateSquares :: [[(Int, Int, Int)]] -> Int
+    calculateSquares :: [([(Int, Int)], Int)] -> Int
     calculateSquares xs = calculateSquaresHelper xs 0
         where
-            calculateSquaresHelper :: [[(Int, Int, Int)]] -> Int -> Int
+            calculateSquaresHelper :: [([(Int, Int)], Int)] -> Int -> Int
             calculateSquaresHelper [] acc = acc
-            calculateSquaresHelper (x:xs) acc = calculateSquaresHelper xs (acc + sum (map boolToNum $ map (\a -> isItemInMatrix a xs) x))
+            calculateSquaresHelper ((x, l):xs) acc = calculateSquaresHelper xs (acc + sum (map boolToNum $ map (\(a, b) -> isItemInMatrixLine (a, b) xs (l - (b - a))) x))
 
-    isItemInMatrix :: Eq a => a -> [[a]] -> Bool
-    isItemInMatrix _ [] = False
-    isItemInMatrix a (x:xs)
-        | a `elem` x = True
-        | otherwise = isItemInMatrix a xs
+    isItemInMatrixLine :: (Int, Int) -> [([(Int, Int)], Int)] -> Int -> Bool
+    isItemInMatrixLine _ [] _ = False
+    isItemInMatrixLine a xs l = isItemInMatrixLineHelper a xs l 0
+        where
+            isItemInMatrixLineHelper :: (Int, Int) -> [([(Int, Int)], Int)] -> Int -> Int -> Bool
+            isItemInMatrixLineHelper _ [] _ _ = False
+            isItemInMatrixLineHelper a ((x, _):xs) l c
+                | l /= c = isItemInMatrixLineHelper a xs l (c+1)
+                | a `elem` x = True
+                | otherwise = False
 
     boolToNum :: Bool -> Int
     boolToNum True = 1
