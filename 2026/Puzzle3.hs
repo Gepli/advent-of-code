@@ -1,14 +1,9 @@
 module Puzzle3 where
-
-    {-
-        maybe add line counter, with a function, that does it for a list, mapping it instead of make pairs (upgraded version of make pairs that makes truple and adds both nums and line number) - could maybe get full list, and map make pairs and adding the line count
-        then when calculating, compare if a1 == a2, b1 == b2 and line2 = line1 - |a-b|
-    -}
-
+    import Data.Bool
 
     mapSquareCalc :: [String] -> Int
     mapSquareCalc [] = error "Empty map provided."
-    mapSquareCalc xs = calculateSquares (map makePairs (map (\line -> findCharInString line '#') xs))
+    mapSquareCalc xs = calculateSquares $ addLineCount $ map makePairs $ map (\line -> findCharInString line '#') xs
 
     findCharInString :: String -> Char -> [Int]
     findCharInString s c = findCharInStringHelper s c [] 1
@@ -22,8 +17,26 @@ module Puzzle3 where
     makePairs :: [Int] -> [(Int, Int)]
     makePairs xs = [(i, j) | i <- xs, j <- xs, i /= j, i < j]
 
-    calculateSquares :: [[(Int, Int)]] -> Int
+    addLineCount ::  [[(Int, Int)]] -> [[(Int, Int, Int)]]
+    addLineCount xs = addLineCountHelper xs 0 []
+        where
+            addLineCountHelper :: [[(Int, Int)]] -> Int -> [[(Int, Int, Int)]] -> [[(Int, Int, Int)]]
+            addLineCountHelper [] _ acc = reverse acc
+            addLineCountHelper (l:ls) i acc = addLineCountHelper ls (i+1) (map (\(x,y) -> (x,y,i)) l : acc)
+
+    calculateSquares :: [[(Int, Int, Int)]] -> Int
     calculateSquares xs = calculateSquaresHelper xs 0
         where
-            calculateSquaresHelper xs acc = acc
-            calculateSquaresHelper xs acc = 0 -- placeholder
+            calculateSquaresHelper :: [[(Int, Int, Int)]] -> Int -> Int
+            calculateSquaresHelper [] acc = acc
+            calculateSquaresHelper (x:xs) acc = calculateSquaresHelper xs (acc + sum (map boolToNum $ map (\a -> isItemInMatrix a xs) x))
+
+    isItemInMatrix :: Eq a => a -> [[a]] -> Bool
+    isItemInMatrix _ [] = False
+    isItemInMatrix a (x:xs)
+        | a `elem` x = True
+        | otherwise = isItemInMatrix a xs
+
+    boolToNum :: Bool -> Int
+    boolToNum True = 1
+    boolToNum _ = 0
