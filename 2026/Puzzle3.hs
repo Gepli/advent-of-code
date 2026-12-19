@@ -1,5 +1,4 @@
 module Puzzle3 where
-    import Data.Bool
 
     mapSquareCalc :: [String] -> Int
     mapSquareCalc [] = error "Empty map provided."
