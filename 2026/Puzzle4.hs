@@ -1,5 +1,7 @@
 module Puzzle4 where
 
+    -- messes up calculation on barcodeSolver
+
     barcodeSum :: [String] -> Int
     barcodeSum [] = error "No barcodes found!"
     barcodeSum ls = sum (map (\s -> barcodeSolver s) ls)
