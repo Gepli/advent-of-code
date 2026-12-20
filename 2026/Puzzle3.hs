@@ -2,7 +2,7 @@ module Puzzle3 where
 
     mapSquareCalc :: [String] -> Int
     mapSquareCalc [] = error "Empty map provided."
-    mapSquareCalc xs = calculateSquares $ addLineCount $ map makePairs $ map (\line -> findCharInString line '#') xs
+    mapSquareCalc xs = calculateSquares $ addLineCount $ map (makePairs . (`findCharInString` '#')) xs
 
     findCharInString :: String -> Char -> [Int]
     findCharInString s c = findCharInStringHelper s c [] 1
@@ -12,7 +12,7 @@ module Puzzle3 where
             findCharInStringHelper (c1:s) c2 acc counter
                 | c1 == c2 = findCharInStringHelper s c2 (counter : acc) (counter + 1)
                 | otherwise = findCharInStringHelper s c2 acc (counter + 1)
-    
+
     makePairs :: [Int] -> [(Int, Int)]
     makePairs xs = [(i, j) | i <- xs, j <- xs, i /= j, i < j]
 
@@ -28,7 +28,7 @@ module Puzzle3 where
         where
             calculateSquaresHelper :: [([(Int, Int)], Int)] -> Int -> Int
             calculateSquaresHelper [] acc = acc
-            calculateSquaresHelper ((x, l):xs) acc = calculateSquaresHelper xs (acc + sum (map boolToNum $ map (\(a, b) -> isItemInMatrixLine (a, b) xs (l - (b - a))) x))
+            calculateSquaresHelper ((x, l):xs) acc = calculateSquaresHelper xs (acc + sum (map (boolToNum . (\(a, b) -> isItemInMatrixLine (a, b) xs (l - (b - a)))) x))
 
     isItemInMatrixLine :: (Int, Int) -> [([(Int, Int)], Int)] -> Int -> Bool
     isItemInMatrixLine _ [] _ = False

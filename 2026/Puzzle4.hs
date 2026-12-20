@@ -4,7 +4,7 @@ module Puzzle4 where
 
     barcodeSum :: [String] -> Int
     barcodeSum [] = error "No barcodes found!"
-    barcodeSum ls = sum (map (\s -> barcodeSolver s) ls)
+    barcodeSum ls = sum (map barcodeSolver ls)
 
     barcodeSolver :: String -> Int
     barcodeSolver "" = error "Empty barcode!"
@@ -12,7 +12,7 @@ module Puzzle4 where
         where
             barcodeSolverHelper :: String -> Int -> Int
             barcodeSolverHelper s i
-                | isBarcodePossible (map (\x -> Just x) (stringSplitter s i)) = i
+                | isBarcodePossible (map Just (stringSplitter s i)) = i
                 | otherwise = barcodeSolverHelper s (i+1)
 
     isBarcodePossible :: [Maybe String] -> Bool
@@ -27,8 +27,8 @@ module Puzzle4 where
     createBarcode (Just s1) (Just s2) = createBarcodeHelper s1 s2 ""
         where
             createBarcodeHelper :: String -> String -> String -> Maybe String
-            createBarcodeHelper "" s2 acc = Just ((reverse acc) ++ s2)
-            createBarcodeHelper s1 "" acc = Just ((reverse acc) ++ s1)
+            createBarcodeHelper "" s2 acc = Just (reverse acc ++ s2)
+            createBarcodeHelper s1 "" acc = Just (reverse acc ++ s1)
             createBarcodeHelper (c1:s1) (c2:s2) acc
                 | c1 == c2 = createBarcodeHelper s1 s2 (c1 : acc)
                 | c1 == '?' = createBarcodeHelper s1 s2 (c2 : acc)
