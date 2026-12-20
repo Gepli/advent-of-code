@@ -1,7 +1,5 @@
 module Puzzle4 where
 
-    -- messes up calculation on barcodeSolver
-
     barcodeSum :: [String] -> Int
     barcodeSum [] = error "No barcodes found!"
     barcodeSum ls = sum (map barcodeSolver ls)
@@ -39,7 +37,7 @@ module Puzzle4 where
     stringSplitter s i = stringSplitterHelper s i "" []
         where
             stringSplitterHelper :: String -> Int -> String -> [String] -> [String]
-            stringSplitterHelper "" _ _ acc = acc
+            stringSplitterHelper "" _ s acc = reverse (reverse s : acc)
             stringSplitterHelper (c:s) len str acc
                 | length str == len = stringSplitterHelper s len [c] (reverse str : acc)
                 | otherwise = stringSplitterHelper s len (c:str) acc
